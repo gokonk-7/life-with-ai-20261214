@@ -25,7 +25,10 @@ LINE = (
 
 
 def main():
+    # Gate: UTF-8 text, 1..140 characters, not only white space,
+    # and a single line (the whole entry is the one-liner).
     assert 1 <= len(LINE) <= 140
+    assert LINE.strip() == LINE and "\n" not in LINE
     here = os.path.dirname(os.path.abspath(__file__))
     local_dir = os.path.join(here, "output")
     os.makedirs(local_dir, exist_ok=True)
